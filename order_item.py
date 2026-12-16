@@ -6,7 +6,8 @@ from errors import DeliveryError
 class OrderItem:
     """Позиция заказа: название товара, количество и цена за единицу."""
 
-    def __init__(self, title: str, quantity: int, price: float):
+    def __init__(self, title: str, quantity: int, price: float,
+                 product_id: int | None = None):
         if not title.strip():
             raise DeliveryError("Название товара не может быть пустым.")
         if quantity <= 0:
@@ -16,6 +17,7 @@ class OrderItem:
         self.__title = title.strip()
         self.__quantity = quantity
         self.__price = float(price)
+        self.__product_id = product_id
 
     @property
     def title(self) -> str:
@@ -28,6 +30,11 @@ class OrderItem:
     @property
     def price(self) -> float:
         return self.__price
+
+    @property
+    def product_id(self) -> int | None:
+        """ID товара в каталоге (нужен, чтобы вернуть товар на склад)."""
+        return self.__product_id
 
     @property
     def total(self) -> float:
