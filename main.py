@@ -8,6 +8,10 @@ def main() -> None:
     service = OrderService()
     service.add_courier("Иван Петров")
     service.add_courier("Анна Смирнова")
+    for title, price, stock in (("Книга", 500, 10), ("Чай", 250, 20),
+                                ("Кофе", 400, 5), ("Блокнот", 120, 30),
+                                ("Ручка", 60, 50)):
+        service.add_product(title, price, stock)
     try:
         ConsoleUI(service).run()
     except (EOFError, KeyboardInterrupt):
